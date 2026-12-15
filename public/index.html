@@ -16,6 +16,7 @@ h1{font-size:26px;margin:8px 0 4px;text-align:center}
 label{display:block;font-weight:600;margin:12px 0 6px}
 input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
 input[type=checkbox]{width:auto;margin-right:8px}
+#langs{display:block;width:auto;margin:6px 0 4px auto;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600}
 button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--acc);color:#fff;font-weight:600}
 button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 button.sm{padding:5px 9px;font-size:13px}
@@ -71,7 +72,7 @@ body.scene:has(#v-game:not(.hidden)) h1,body.scene:has(#v-game:not(.hidden)) .su
 </head>
 <body>
 <main>
-<div class="row" id="langs" style="justify-content:center;margin:6px 0 2px"></div>
+<select id="langs" aria-label="Language"></select>
 <h1>💋 Целуй и знакомься</h1>
 <p class="sub">Бутылочка для знакомств · 18+</p>
 
@@ -82,40 +83,34 @@ body.scene:has(#v-game:not(.hidden)) h1,body.scene:has(#v-game:not(.hidden)) .su
 
 <section class="card" id="v-auth">
   <div class="modes" style="grid-template-columns:1fr 1fr"><button id="t-in" class="on">Вход</button><button id="t-reg">Регистрация</button></div>
-  <label for="em">Почта</label><input id="em" type="email" autocomplete="email">
+  <label for="nm">Ник</label><input id="nm" maxlength="16" autocomplete="username" autocapitalize="off">
   <label for="pw">Пароль (от 8 символов)</label><input id="pw" type="password" autocomplete="current-password">
   <div class="rf hidden">
-    <label for="nm">Имя</label><input id="nm" maxlength="16">
     <label for="ct">Город</label><input id="ct" maxlength="30">
     <label for="ab">О себе</label><textarea id="ab" rows="2" maxlength="140"></textarea>
     <label style="font-weight:400"><input type="checkbox" id="a18">Мне есть 18 лет и я принимаю правила сервиса</label>
   </div>
   <div class="err" id="aerr"></div>
   <button id="go" style="width:100%;margin-top:10px">Войти</button>
-  <p class="note hidden" id="rvwrap" style="margin-top:12px"><a href="#" id="rv">Отправить письмо ещё раз</a></p>
-  <p class="note" id="fgwrap" style="margin-top:12px"><a href="#" id="fg">Забыли пароль?</a></p>
 </section>
 
-<section class="card hidden" id="v-forgot">
-  <h3 style="margin-top:0">Восстановление пароля</h3>
-  <p class="note" style="text-align:left">Укажите почту, с которой вы регистрировались. Мы отправим ссылку для создания нового пароля.</p>
-  <label for="fem">Почта</label><input id="fem" type="email" autocomplete="email">
-  <div class="err" id="ferr"></div>
-  <button id="fsend" style="width:100%;margin-top:10px">Отправить ссылку</button>
-  <p class="note" style="margin-top:12px"><a href="#" class="bk">Назад ко входу</a></p>
-</section>
-
-<section class="card hidden" id="v-reset">
-  <h3 style="margin-top:0">Новый пароль</h3>
-  <label for="npw">Новый пароль (от 8 символов)</label><input id="npw" type="password" autocomplete="new-password">
-  <div class="err" id="rerr"></div>
-  <button id="rsave" style="width:100%;margin-top:10px">Сохранить пароль</button>
-  <p class="note" style="margin-top:12px"><a href="#" class="bk">Назад ко входу</a></p>
+<section class="card hidden" id="v-profile">
+  <div class="row" style="justify-content:space-between"><b>Мой профиль</b><button class="ghost sm" id="pf-back">← Назад</button></div>
+  <div class="row" style="gap:12px;margin:14px 0"><span id="pf-av"></span><div class="row" style="flex-wrap:wrap"><button class="ghost sm" id="pf-up">📷 Загрузить фото</button><button class="ghost sm hidden" id="pf-del">Удалить фото</button></div></div>
+  <input type="file" id="av-file" accept="image/*" class="hidden">
+  <label for="pf-nick">Ник</label>
+  <div class="row"><input id="pf-nick" maxlength="16" autocomplete="off" style="flex:1;min-width:0"><button class="sm" id="pf-nb">Сменить ник</button></div>
+  <p class="note" id="pf-nn" style="text-align:left;margin:4px 0 0">Ник можно менять не чаще раза в сутки</p>
+  <label for="pf-birth">Дата рождения</label><input id="pf-birth" type="date">
+  <p class="note" style="text-align:left;margin:4px 0 0">Другие игроки видят только возраст, саму дату — никто.</p>
+  <label for="pf-city">Город</label><input id="pf-city" maxlength="30">
+  <label for="pf-about">О себе</label><textarea id="pf-about" rows="4" maxlength="300"></textarea>
+  <div class="err" id="pf-err"></div>
+  <button id="pf-save" style="width:100%;margin-top:10px">Сохранить</button>
 </section>
 
 <section class="card hidden" id="v-lobby">
-  <div class="row" style="gap:12px;margin-bottom:14px"><span id="prof-av"></span><div style="flex:1;min-width:0"><b id="prof-n" style="display:block;overflow:hidden;text-overflow:ellipsis"></b><div class="row" style="margin-top:6px;flex-wrap:wrap"><button class="ghost sm" id="av-up">📷 Загрузить фото</button><button class="ghost sm hidden" id="av-del">Удалить фото</button></div></div></div>
-  <input type="file" id="av-file" accept="image/*" class="hidden">
+  <div class="row" style="gap:12px;margin-bottom:14px"><span id="prof-av"></span><div style="flex:1;min-width:0"><b id="prof-n" style="display:block;overflow:hidden;text-overflow:ellipsis"></b><div class="note" id="prof-s" style="text-align:left;margin:2px 0 6px"></div><button class="ghost sm" id="pf-open">✏️ Мой профиль</button></div></div>
   <button id="quick" style="width:100%">Быстрая игра</button>
   <button class="ghost" id="buy" style="width:100%;margin-top:8px">🪙 Купить монеты</button>
   <label>Открытые комнаты</label>
@@ -326,7 +321,31 @@ const W=[
 ['💋 Согласен(на)','💋 Razıyam','💋 I agree'],
 ['Отказаться','İmtina et','Decline'],
 ['{0} и {1} целуются','{0} və {1} öpüşür','{0} and {1} kiss'],
-['{1} отказывает игроку {0}','{1} {0} oyunçusuna imtina edir','{1} turns {0} down']
+['{1} отказывает игроку {0}','{1} {0} oyunçusuna imtina edir','{1} turns {0} down'],
+['Ник','Ləqəb','Nickname'],
+['Неверный ник или пароль','Ləqəb və ya şifrə yanlışdır','Wrong nickname or password'],
+['Проверьте ник (2–16 символов) и пароль (от 8 символов)','Ləqəbi (2–16 simvol) və şifrəni (ən azı 8 simvol) yoxlayın','Check your nickname (2–16 characters) and password (8+ characters)'],
+['Этот ник уже занят','Bu ləqəb artıq tutulub','This nickname is already taken'],
+['Нужно минимум 2 игрока (сейчас {0})…','Ən azı 2 oyunçu lazımdır (indi {0})…','At least 2 players needed (now {0})…'],
+['Новый пароль','Yeni şifrə','New password'],
+['Новый пароль для игрока (от 8 символов)','Oyunçu üçün yeni şifrə (ən azı 8 simvol)','New password for the player (8+ characters)'],
+['Пароль изменён','Şifrə dəyişdirildi','Password changed'],
+['смена пароля','şifrənin dəyişdirilməsi','password change'],
+['✏️ Мой профиль','✏️ Mənim profilim','✏️ My profile'],
+['Мой профиль','Mənim profilim','My profile'],
+['← Назад','← Geri','← Back'],
+['Сменить ник','Ləqəbi dəyiş','Change nickname'],
+['Ник можно менять не чаще раза в сутки','Ləqəbi gündə bir dəfədən çox dəyişmək olmaz','You can change your nickname once a day'],
+['Дата рождения','Doğum tarixi','Date of birth'],
+['Другие игроки видят только возраст, саму дату — никто.','Digər oyunçular yalnız yaşı görür, tarixin özünü heç kim görmür.','Other players see only your age, never the date itself.'],
+['Сохранить','Yadda saxla','Save'],
+['Профиль сохранён','Profil saxlanıldı','Profile saved'],
+['Ник изменён','Ləqəb dəyişdirildi','Nickname changed'],
+['попробуйте через {0}','{0} sonra cəhd edin','try again in {0}'],
+['Проверьте дату рождения','Doğum tarixini yoxlayın','Check your date of birth'],
+['Вам должно быть не меньше 18 лет','Ən azı 18 yaşınız olmalıdır','You must be at least 18'],
+['Ник должен быть от 2 до 16 символов','Ləqəb 2–16 simvol olmalıdır','The nickname must be 2–16 characters'],
+['смена ника','ləqəbin dəyişdirilməsi','nickname change']
 ];
 const D={az:{},en:{}};
 W.forEach(r=>{D.az[r[0]]=r[1];D.en[r[0]]=r[2]});
@@ -343,7 +362,7 @@ en:{soft:['Tell us about the most unusual place you have been to.','What is your
  flirt:['Give a sincere compliment to the person the bottle points at.','What attracts you to a person right away?','Tell us about the most romantic thing that ever happened to you.','Come up with a name for your first date.','Ask the person the bottle points at any question about themselves.'],
  kiss:['A kiss on the cheek — only if you both agree. Otherwise, a warm hug.','A blown kiss and a smile for each other.','A kiss on the hand — if you both want it. Or a compliment instead.','If you both want to — a quick kiss. If not, tell each other what caught your attention.']}
 };
-const ACT={ban:'блокировка',unban:'разблокировка',kick:'выгон из комнаты','close-room':'закрытие комнаты',role:'смена роли',coins:'монеты',announce:'объявление',avatar:'удаление фото','report-done':'жалоба закрыта',pay:'платёж'};
+const ACT={ban:'блокировка',unban:'разблокировка',kick:'выгон из комнаты','close-room':'закрытие комнаты',role:'смена роли',coins:'монеты',announce:'объявление',avatar:'удаление фото',pass:'смена пароля',nick:'смена ника','report-done':'жалоба закрыта',pay:'платёж'};
 let lang=(()=>{try{const s=localStorage.getItem('lang');if(s==='ru'||s==='az'||s==='en')return s}catch(e){}const n=(navigator.language||'ru').slice(0,2);return n==='az'?'az':n==='en'?'en':'ru'})();
 const t=(s,...a)=>{let r=(D[lang]&&D[lang][s])||s;a.forEach((v,i)=>{r=r.split('{'+i+'}').join(v)});return r};
 const gn=k=>(GN[k]||[k,k,k])[LANGS.findIndex(l=>l[0]===lang)];
@@ -353,12 +372,12 @@ function walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
 function apply(){
   document.documentElement.lang=lang;document.title=t('Целуй и знакомься — бутылочка');
   $('rc').placeholder=t('Код приглашения');$('rq').placeholder=t('Номер комнаты (1–1000)');$('chat-i').placeholder=t('Сообщение');$('feed-i').placeholder=t('Написать в комнату…');
-  $('langs').innerHTML=LANGS.map(l=>'<button class="sm'+(l[0]===lang?'':' ghost')+'" data-l="'+l[0]+'">'+l[1]+'</button>').join('');
+  $('langs').innerHTML=LANGS.map(l=>'<option value="'+l[0]+'"'+(l[0]===lang?' selected':'')+'>🌐 '+l[1]+'</option>').join('');
   walk(document.body);
 }
 const vis=n=>!$('v-'+n).classList.contains('hidden');
 function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}apply();refresh()}
-$('langs').onclick=e=>{const b=e.target.closest('button[data-l]');if(b)setLang(b.dataset.l)};
+$('langs').onchange=e=>setLang(e.target.value);
 function refresh(){
   if(!me){authMode(reg);return}
   bar();
@@ -372,39 +391,44 @@ function refresh(){
 // ================= приложение =================
 let me=null,gifts={},ws=null,pl=[],turn=null,angle=0,busy=false,reg=false,mode='soft',sel=null,locked=false,wsp=null,cur={},rl=[],poll=null,dmTo=null,inRoom=false,unread=0,spinRes=null;
 const api=async(p,b)=>{const r=await fetch('/api/'+p,b===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(t(j.error||'Ошибка')),{data:j});return j};
-const view=v=>{['auth','forgot','reset','lobby','game','admin','msg','pay'].forEach(n=>$('v-'+n).classList.toggle('hidden',n!==v));$('langs').classList.toggle('hidden',!['auth','forgot','reset','lobby'].includes(v))};
+const view=v=>{['auth','lobby','profile','game','admin','msg','pay'].forEach(n=>$('v-'+n).classList.toggle('hidden',n!==v));$('langs').classList.toggle('hidden',!['auth','lobby'].includes(v))};
 let tt;const toast=(s,ms=3200)=>{const x=$('toast');x.textContent=s;x.classList.remove('hidden');clearTimeout(tt);tt=setTimeout(()=>x.classList.add('hidden'),ms)};
 const fd=x=>new Date(x).toLocaleString(LOC[lang],{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 function left(ms){const m=Math.max(1,Math.ceil(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?t('{0} дн. {1} ч.',d,h):h?t('{0} ч. {1} мин.',h,m%60):t('{0} мин.',m)}
 const banMsg=b=>t('Аккаунт заблокирован')+(b.until?' ('+t('осталось')+' '+left(b.until-Date.now())+')':' '+t('навсегда'))+(b.reason?': '+b.reason:'');
 const avEl=(id,av,name,cls)=>'<span class="av'+(cls?' '+cls:'')+'" style="--h:'+((id*67)%360)+'">'+(av?'<img src="/api/avatar/'+id+'?v='+av+'" alt="" onerror="this.remove()">':'')+esc((name||'?').trim().slice(0,1).toUpperCase())+'</span>';
 function bar(){$('me').innerHTML='<span class="row" style="gap:8px">'+avEl(me.id,me.av,me.name,'xs')+'<span>'+esc(me.name+' · 🪙 '+me.coins+(me.role==='admin'?t(' · админ'):me.role==='moderator'?t(' · модератор'):''))+'</span></span>';$('adm').classList.toggle('hidden',me.role==='user');
-  $('prof-av').innerHTML=avEl(me.id,me.av,me.name,'lg');$('prof-n').textContent=me.name;$('av-del').classList.toggle('hidden',!me.av)}
+  $('prof-av').innerHTML=avEl(me.id,me.av,me.name,'lg');$('prof-n').textContent=me.name;$('prof-s').textContent=[me.birth?ageOf(me.birth):'',me.city].filter(Boolean).join(' · ');
+  $('pf-av').innerHTML=avEl(me.id,me.av,me.name,'lg');$('pf-del').classList.toggle('hidden',!me.av)}
+const ageOf=b=>{const[y,m,d]=b.split('-').map(Number),n=new Date();return n.getFullYear()-y-((n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d))?1:0)};
 function shrink(f){return new Promise((ok,bad)=>{const im=new Image(),u=URL.createObjectURL(f);
   im.onload=()=>{URL.revokeObjectURL(u);const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,256);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);
     let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>190000&&q>.3){q-=.15;d=c.toDataURL('image/jpeg',q)}ok(d)};
   im.onerror=()=>{URL.revokeObjectURL(u);bad(new Error(t('Не удалось открыть фото')))};im.src=u})}
-$('av-up').onclick=()=>$('av-file').click();
+$('pf-up').onclick=()=>$('av-file').click();
 $('av-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=await api('avatar',{data:await shrink(f)});me.av=j.av;bar();toast(t('Фото обновлено'))}catch(x){toast(x.message)}};
-$('av-del').onclick=async()=>{try{const j=await api('avatar/remove',{});me.av=j.av;bar();toast(t('Фото удалено'))}catch(x){toast(x.message)}};
-let resetTok='';
-async function boot(){const vt=new URLSearchParams(location.search).get('verify');
-if(vt){history.replaceState(null,'',location.pathname);try{await api('verify',{token:vt});toast(t('Почта подтверждена. Добро пожаловать!'),6000)}catch(e){$('bar').classList.add('hidden');view('auth');$('aerr').textContent=e.data&&e.data.ban?banMsg(e.data.ban):e.message;return}}
-const rt=new URLSearchParams(location.search).get('reset');if(rt){resetTok=rt;history.replaceState(null,'',location.pathname);$('bar').classList.add('hidden');view('reset');return}
-try{const j=await api('me');me=j.user;gifts=j.gifts;$('bar').classList.remove('hidden');bar();goLobby();const q=new URLSearchParams(location.search).get('room');if(q){history.replaceState(null,'',location.pathname);join(q.toUpperCase())}openWs().catch(()=>{});loadThreads().catch(()=>{})}catch(e){$('bar').classList.add('hidden');view('auth')}}
-function authMode(r){reg=r;$('t-in').classList.toggle('on',!r);$('t-reg').classList.toggle('on',r);document.querySelector('.rf').classList.toggle('hidden',!r);$('go').textContent=t(r?'Зарегистрироваться':'Войти')}
+$('pf-del').onclick=async()=>{try{const j=await api('avatar/remove',{});me.av=j.av;bar();toast(t('Фото удалено'))}catch(x){toast(x.message)}};
+async function boot(){
+try{const j=await api('me');me=j.user;me.nickUntil=Date.now()+(me.nick_wait||0);gifts=j.gifts;$('bar').classList.remove('hidden');bar();goLobby();const q=new URLSearchParams(location.search).get('room');if(q){history.replaceState(null,'',location.pathname);join(q.toUpperCase())}openWs().catch(()=>{});loadThreads().catch(()=>{})}catch(e){$('bar').classList.add('hidden');view('auth')}}
+// ---- профиль ----
+const waitMsg=ms=>t('попробуйте через {0}',left(ms));
+function nickNote(){const w=(me.nickUntil||0)-Date.now();$('pf-nn').textContent=t('Ник можно менять не чаще раза в сутки')+(w>0?' · '+waitMsg(w):'');$('pf-nb').disabled=w>0}
+function openProfile(){
+  const d=new Date(),f=x=>x.toISOString().slice(0,10);d.setFullYear(d.getFullYear()-18);$('pf-birth').max=f(d);d.setFullYear(d.getFullYear()-82);$('pf-birth').min=f(d);
+  $('pf-nick').value=me.name;$('pf-birth').value=me.birth||'';$('pf-city').value=me.city||'';$('pf-about').value=me.about||'';$('pf-err').textContent='';nickNote();bar();view('profile')}
+$('pf-open').onclick=openProfile;$('pf-back').onclick=()=>goLobby();
+$('me').style.cursor='pointer';$('me').onclick=()=>{if(me&&!vis('game')&&!vis('profile'))openProfile()};
+$('pf-save').onclick=async()=>{$('pf-err').textContent='';const b={birth:$('pf-birth').value,city:$('pf-city').value,about:$('pf-about').value};
+  try{await api('profile',b);Object.assign(me,b);bar();toast(t('Профиль сохранён'))}catch(e){$('pf-err').textContent=e.message}};
+$('pf-nb').onclick=async()=>{$('pf-err').textContent='';
+  try{const j=await api('nick',{name:$('pf-nick').value});me.name=j.name;me.nickUntil=Date.now()+j.wait;bar();nickNote();toast(t('Ник изменён'))}
+  catch(e){if(e.data&&e.data.wait){me.nickUntil=Date.now()+e.data.wait;nickNote()}$('pf-err').textContent=e.message}};
+function authMode(r){reg=r;$('pw').autocomplete=r?'new-password':'current-password';$('t-in').classList.toggle('on',!r);$('t-reg').classList.toggle('on',r);document.querySelector('.rf').classList.toggle('hidden',!r);$('go').textContent=t(r?'Зарегистрироваться':'Войти')}
 $('t-in').onclick=()=>authMode(false);$('t-reg').onclick=()=>authMode(true);
 $('go').onclick=async()=>{$('aerr').textContent='';try{
-  $('rvwrap').classList.add('hidden');
-  const j=await api(reg?'register':'login',reg?{email:$('em').value,password:$('pw').value,name:$('nm').value,city:$('ct').value,about:$('ab').value,age18:$('a18').checked,lang}:{email:$('em').value,password:$('pw').value});
-  $('pw').value='';
-  if(j.verify){authMode(false);toast(t('Мы отправили письмо на вашу почту. Перейдите по ссылке из него, чтобы подтвердить почту и войти (проверьте и папку «Спам»).'),12000);return}
-  boot()}catch(e){$('aerr').textContent=e.data&&e.data.ban?banMsg(e.data.ban):e.message;$('rvwrap').classList.toggle('hidden',!(e.data&&e.data.unverified))}};
-$('rv').onclick=async e=>{e.preventDefault();try{await api('resend-verify',{email:$('em').value,lang});toast(t('Если такая почта ждёт подтверждения, мы отправили письмо ещё раз.'),8000)}catch(x){$('aerr').textContent=x.message}};
-$('fg').onclick=e=>{e.preventDefault();$('ferr').textContent='';$('fem').value=$('em').value;view('forgot')};
-document.querySelectorAll('.bk').forEach(a=>a.onclick=e=>{e.preventDefault();resetTok='';view('auth')});
-$('fsend').onclick=async()=>{$('ferr').textContent='';try{await api('forgot',{email:$('fem').value,lang});$('fem').value='';view('auth');toast(t('Если такая почта зарегистрирована, мы отправили на неё письмо со ссылкой (действует 1 час). Проверьте и папку «Спам».'),9000)}catch(e){$('ferr').textContent=e.message}};
-$('rsave').onclick=async()=>{$('rerr').textContent='';try{await api('reset',{token:resetTok,password:$('npw').value});$('npw').value='';resetTok='';view('auth');toast(t('Пароль изменён. Теперь войдите с новым паролем.'),7000)}catch(e){$('rerr').textContent=e.message}};
+  await api(reg?'register':'login',reg?{name:$('nm').value,password:$('pw').value,city:$('ct').value,about:$('ab').value,age18:$('a18').checked}:{login:$('nm').value,password:$('pw').value});
+  $('pw').value='';boot()}catch(e){$('aerr').textContent=e.data&&e.data.ban?banMsg(e.data.ban):e.message}};
+$('pw').onkeydown=$('nm').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
 $('out').onclick=async()=>{const w=ws;me=null;if(w)w.close();await api('logout',{});boot()};
 
 // ---- комнаты ----
@@ -456,6 +480,14 @@ function noise(c,t,d,g,f){const n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,
   v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(fl).connect(v).connect(c.destination);s.start(t)}
 function bell(){if(mute)return;const c=actx();if(!c)return;[0,.45].forEach(o=>{const t=c.currentTime+o;tone(c,1318,t,1.1,.28);tone(c,2637,t,.7,.12);tone(c,3951,t,.4,.06)})}
 function ping(){if(mute)return;const c=actx();if(!c)return;tone(c,988,c.currentTime,.35,.3)}
+function giftS(){if(mute)return;const c=actx();if(!c)return;const t=c.currentTime;[784,1047,1319,1568].forEach((f,i)=>tone(c,f,t+i*.07,.35,.22,'triangle'));noise(c,t+.2,.12,.08,6000)}
+function whirr(){if(mute)return;const c=actx();if(!c)return;const t=c.currentTime,D=3.3,n=Math.floor(c.sampleRate*D),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);
+  for(let i=0;i<n;i++)a[i]=Math.random()*2-1;
+  const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();s.buffer=b;f.type='bandpass';f.Q.value=1.2;
+  f.frequency.setValueAtTime(1800,t);f.frequency.exponentialRampToValueAtTime(380,t+D);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.15);g.gain.setValueAtTime(.3,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+D);
+  lfo.frequency.setValueAtTime(28,t);lfo.frequency.exponentialRampToValueAtTime(5,t+D);lg.gain.value=.13;lfo.connect(lg).connect(g.gain);   // лопасти «винтика»: дрожание громкости замедляется
+  s.connect(f).connect(g).connect(c.destination);s.start(t);lfo.start(t);lfo.stop(t+D);tone(c,240,t,D,.05,'sawtooth',70)}
 function kissS(){if(mute)return;const c=actx();if(!c)return;const t=c.currentTime;
   tone(c,1100,t,.1,.35,'sine',320);noise(c,t+.015,.07,.5,2600);tone(c,900,t+.2,.08,.2,'sine',380);noise(c,t+.21,.05,.25,3000)}
 function fx(uid,e){const p=document.querySelector('#table .pl[data-id="'+uid+'"]');if(!p)return;const s=document.createElement('span');s.className='fx';s.textContent=e;p.appendChild(s);setTimeout(()=>s.remove(),1900)}
@@ -474,10 +506,10 @@ function on(m){
   if(m.t==='state'){if(turn!==m.turn){locked=false;spinRes=null;$('acts').classList.add('hidden');$('ans').classList.add('hidden');if(m.turn===me.id)bell()}pl=m.players;turn=m.turn;hdr();if(!busy)draw(-1)}
   else if(m.t==='moved'){toast(t('Вы открыли эту комнату в другой вкладке'));goLobby()}
   else if(m.t==='me'){me.coins=m.coins;bar()}
-  else if(m.t==='spin')runSpin(m);
+  else if(m.t==='spin'){whirr();runSpin(m)}
   else if(m.t==='log'){feed=m.items.slice();renderFeed()}
   else if(m.t==='ev'){feed.push(m.ev);if(feed.length>60)feed.shift();addFeed(m.ev);const k=m.ev.k;
-    if(k==='gift')fx(m.ev.bid,GE[m.ev.gift]||'🎁');
+    if(k==='gift'){giftS();fx(m.ev.bid,GE[m.ev.gift]||'🎁')}
     else if(k==='kiss'){kissS();fx(m.ev.aid,'💋');fx(m.ev.bid,'💋');$('ans').classList.add('hidden')}
     else if(k==='nokiss'){ping();fx(m.ev.bid,'🙅');$('ans').classList.add('hidden')}
     if(m.ev.k==='gift'&&m.ev.bid===me.id)toast('🎁 '+t('{0} дарит {1} игроку {2}',m.ev.a,gn(m.ev.gift),m.ev.b))}
@@ -495,12 +527,12 @@ function draw(hit){
     d.onclick=()=>pick(p);tb.appendChild(d)});
   const c=pl.find(p=>p.id===turn),mine=c&&c.id===me.id;
   $('who').textContent=c?c.name:'—';
-  $('spin').disabled=busy||pl.length<3||!mine;$('spin').textContent=t(mine?'Крутить бутылочку':'Ждём ход…');
-  if(!busy&&!locked)$('card').textContent=pl.length<3?t('Нужно минимум 3 игрока (сейчас {0})…',pl.length):t('Нажмите «Крутить» 🍾');
+  $('spin').disabled=busy||pl.length<2||!mine;$('spin').textContent=t(mine?'Крутить бутылочку':'Ждём ход…');
+  if(!busy&&!locked)$('card').textContent=pl.length<2?t('Нужно минимум 2 игрока (сейчас {0})…',pl.length):t('Нажмите «Крутить» 🍾');
 }
 function pick(p){
   if(p.id===me.id)return;sel=p;const b=$('pm');b.classList.remove('hidden');
-  b.innerHTML='<div class="row" style="gap:12px;align-items:flex-start">'+avEl(p.id,p.av,p.name,'lg')+'<div style="min-width:0"><b>'+esc(p.name)+'</b>'+(p.city?' · '+esc(p.city):'')+(p.about?'<br>'+esc(p.about):'')+'</div></div><div class="row" style="flex-wrap:wrap;margin-top:10px">'+
+  b.innerHTML='<div class="row" style="gap:12px;align-items:flex-start">'+avEl(p.id,p.av,p.name,'lg')+'<div style="min-width:0"><b>'+esc(p.name)+'</b>'+(p.age?', '+p.age:'')+(p.city?' · '+esc(p.city):'')+(p.about?'<br>'+esc(p.about):'')+'</div></div><div class="row" style="flex-wrap:wrap;margin-top:10px">'+
     Object.keys(gifts).map(k=>'<button class="sm" data-g="'+k+'">'+esc(gn(k))+' · '+gifts[k].c+'</button>').join('')+'<button class="sm" data-w="1">'+esc(t('✉️ Написать'))+'</button><button class="ghost sm" data-r="1">'+esc(t('Пожаловаться'))+'</button></div>';
 }
 $('pm').onclick=async e=>{const b=e.target.closest('button');if(!b||!sel)return;
@@ -570,6 +602,7 @@ async function tStats(){const s=await api('mod/stats');
 async function tUsers(){const us=await api('mod/users?q='+encodeURIComponent(uqv)),adm=me.role==='admin';
   body('<div class="row"><input id="uq" value="'+esc(uqv)+'" placeholder="'+esc(t(adm?'Имя, #id или почта':'Имя или #id'))+'"><button id="uqb">'+esc(t('Найти'))+'</button></div>'+
   (us.length?us.map(u=>'<div class="u"><span>'+avEl(u.id,u.av,u.name,'xs')+' #'+u.id+' <b>'+esc(u.name)+'</b> · '+esc(t(u.role==='user'?'игрок':u.role==='moderator'?'модератор':'админ'))+(u.banned?' · 🚫 '+esc(u.until?t('до {0}',fd(u.until)):t('навсегда'))+(u.reason?' · '+esc(u.reason):''):'')+' · 🪙'+u.coins+(u.city?' · '+esc(u.city):'')+(u.email?'<br>'+esc(u.email):'')+'</span><span class="b">'+
+    (adm?'<button class="sm ghost" data-a="pw" data-id="'+u.id+'">'+esc(t('Новый пароль'))+'</button>':'')+
     (u.av?'<button class="sm ghost" data-a="avrm" data-id="'+u.id+'">'+esc(t('Убрать фото'))+'</button>':'')+
     (u.role==='admin'?'':'<button class="sm ghost" data-a="ban" data-v="'+(u.banned?0:1)+'" data-id="'+u.id+'">'+esc(t(u.banned?'Разблок.':'Блок'))+'</button>')+
     (adm&&u.role!=='admin'?'<button class="sm ghost" data-a="role" data-v="'+(u.role==='moderator'?'user':'moderator')+'" data-id="'+u.id+'">'+esc(t(u.role==='moderator'?'Снять модератора':'Сделать модератором'))+'</button><button class="sm ghost" data-a="coins" data-id="'+u.id+'">'+esc(t('Монеты'))+'</button>':'')+'</span></div>').join(''):'<p class="note">'+esc(t('Никого не найдено'))+'</p>'))}
@@ -595,6 +628,7 @@ $('v-admin').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
       await api('mod/ban',{id,banned:v,reason,minutes})}
     if(a==='role')await api('admin/role',{id,role:b.dataset.v});
     if(a==='coins'){const n=parseInt(prompt(t('Сколько монет начислить? Можно отрицательное число.'),'100'));if(!n)return;await api('admin/coins',{id,amount:n})}
+    if(a==='pw'){const p=prompt(t('Новый пароль для игрока (от 8 символов)'));if(!p)return;await api('admin/setpass',{id,password:p});toast(t('Пароль изменён'));return}
     if(a==='avrm'){await api('mod/avatar-remove',{id});toast(t('Фото удалено'))}
     if(a==='done')await api('mod/done',{id});
     if(a==='payok'){if(!confirm(t('Подтвердить платёж и зачислить монеты?')))return;await api('admin/payments/decide',{id,ok:true})}
@@ -631,19 +665,61 @@ const BG=[
 ['Мечта','Röya','Dream',['radial-gradient(circle at 14% 18%,rgba(255,255,255,.7) 0 6%,rgba(0,0,0,0) 7%)','radial-gradient(circle at 78% 26%,rgba(255,255,255,.5) 0 9%,rgba(0,0,0,0) 10%)','radial-gradient(circle at 30% 70%,rgba(255,255,255,.45) 0 11%,rgba(0,0,0,0) 12%)','radial-gradient(circle at 88% 82%,rgba(255,255,255,.6) 0 5%,rgba(0,0,0,0) 6%)','linear-gradient(135deg,#ffd0e6,#d4c1ff 60%,#b9d7ff)'],'rgba(255,255,255,.3)']];
 const bgCss=(i,fixed)=>{const L=BG[i][3];return L.length?L.map(l=>l+(fixed?' fixed':'')).join(','):''};
 
-// ---------- бутылки-игрушки (кончик наверху — он и показывает на игрока) ----------
-const gl=(id,a,b,c)=>'<linearGradient id="'+id+'" x1="0" x2="1"><stop offset="0" stop-color="'+a+'"/><stop offset=".42" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>';
-const lv=(id,a,b)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>';
-const shine=d=>'<path d="'+d+'" stroke="#fff" stroke-opacity=".5" stroke-width="2.6" stroke-linecap="round" fill="none"/>';
+// ---------- бутылки (как настоящие; горлышко наверху — оно и показывает на игрока) ----------
+const G=(id,st)=>'<linearGradient id="'+id+'" x1="0" x2="1">'+st.map(s=>'<stop offset="'+s[0]+'" stop-color="'+s[1]+'"'+(s[2]?' stop-opacity="'+s[2]+'"':'')+'/>').join('')+'</linearGradient>';
+const V=(id,st)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+st.map(s=>'<stop offset="'+s[0]+'" stop-color="'+s[1]+'"/>').join('')+'</linearGradient>';
+const shine=d=>'<path d="'+d+'" stroke="#fff" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round" fill="none"/>';
+const shade=d=>'<path d="'+d+'" stroke="#000" stroke-opacity=".28" stroke-width="3" stroke-linecap="round" fill="none"/>';
+const dots=(c,l)=>l.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'" fill="'+c+'" opacity=".55"/>').join('');
 const BT=[
-['Стекло','Şüşə','Glass',k=>'<defs>'+gl(k+'a','#0f5c3a','#43d199','#0b4a2e')+'</defs><rect x="14" y="1" width="12" height="9" rx="2.5" fill="#f2c94c" stroke="#b8902a" stroke-width=".8"/><path d="M15 10h10v30c0 10 12 14 12 32v62a10 10 0 0 1-10 10H13a10 10 0 0 1-10-10V72c0-18 12-22 12-32z" fill="url(#'+k+'a)" stroke="#073a24" stroke-width=".9"/><rect x="7" y="88" width="26" height="34" rx="4" fill="#fff7f5" opacity=".95"/><path transform="translate(20 107) scale(.85)" d="M0-3C-6-9-12 0 0 9 12 0 6-9 0-3z" fill="#e0405f"/><circle cx="24" cy="70" r="2" fill="#fff" opacity=".6"/><circle cx="29" cy="62" r="1.3" fill="#fff" opacity=".6"/>'+shine('M10 78v54')],
-['Эликсир любви','Sevgi eliksiri','Love potion',k=>'<defs>'+gl(k+'a','#ff4d86','#ff9fbd','#c4144f')+lv(k+'b','#ffe3a0','#e6a83a')+'</defs><path d="M16 10h8v52h-8z" fill="#ffd7e5" stroke="#c4144f" stroke-width=".8"/><rect x="14" y="1" width="12" height="11" rx="3" fill="url(#'+k+'b)" stroke="#b8802a" stroke-width=".8"/><path d="M20 140C3 120-2 96 5 83c6-10 15-7 15 3 0-10 9-13 15-3 7 13 2 37-15 57z" transform="translate(-5 -34) scale(1.25)" fill="url(#'+k+'a)" stroke="#8a0d37" stroke-width="1" stroke-width=".9"/><path d="M20 122c-8-9-12-20-10-30" stroke="#fff" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M29 76l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z" fill="#fff" opacity=".9"/><circle cx="26" cy="100" r="1.6" fill="#fff" opacity=".7"/>'],
-['Ракета','Raket','Rocket',k=>'<defs>'+gl(k+'a','#cfd8e6','#ffffff','#9aa8bd')+gl(k+'b','#c41e3a','#ff5a6e','#8f1228')+lv(k+'c','#ffe066','#ff6a1a')+'</defs><path d="M13 108 20 148 27 108z" fill="url(#'+k+'c)"/><path d="M16 108l4 22 4-22z" fill="#fff6b0"/><path d="M11 88 1 116l10-8zM29 88l10 28-10-8z" fill="url(#'+k+'b)" stroke="#8f1228" stroke-width=".8"/><path d="M20 1C29 18 31 38 31 58v52H9V58C9 38 11 18 20 1z" fill="url(#'+k+'a)" stroke="#7a889e" stroke-width=".9"/><path d="M20 1c4 7 6 14 7 22H13c1-8 3-15 7-22z" fill="url(#'+k+'b)"/><circle cx="20" cy="50" r="7.5" fill="#6ec6ff" stroke="#7a889e" stroke-width="2"/><path d="M16 47a5 5 0 0 1 4-3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/><rect x="9" y="84" width="22" height="6" fill="url(#'+k+'b)"/>'],
-['Единорог','Təkbuynuz','Unicorn',k=>'<defs>'+gl(k+'a','#ffc1e3','#fff0fa','#d4b4ff')+lv(k+'b','#fff2a6','#f0b429')+'</defs><path d="M20 0 27 40H13z" fill="url(#'+k+'b)" stroke="#c28a14" stroke-width=".8"/><path d="M15.5 30 24.5 27M16.6 22 23.4 19.5M18 14l4-1.5M14.6 37.5l11-3.2" stroke="#c28a14" stroke-width="1.2" fill="none"/><path d="M6 46 9 32l9 12zM34 46 31 32l-9 12z" fill="#ffc1e3" stroke="#d98ab8" stroke-width=".8"/><path d="M12 40h16c9 12 12 40 12 62 0 22-8 36-20 36S0 124 0 102C0 80 3 52 12 40z" fill="url(#'+k+'a)" stroke="#c48ad8" stroke-width=".9"/><path d="M3 70c-6 8-6 20 0 28M4 84c-5 8-4 20 2 28" stroke="#7fd6ff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M5 62c-6 4-7 12-4 18" stroke="#ff8fc7" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 88q3-4 6 0M24 88q3-4 6 0" stroke="#5a3a6e" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="10" cy="97" r="3" fill="#ff8fc7" opacity=".6"/><circle cx="30" cy="97" r="3" fill="#ff8fc7" opacity=".6"/><path d="M17 100q3 3 6 0" stroke="#5a3a6e" stroke-width="1.6" fill="none" stroke-linecap="round"/><path transform="translate(20 118) scale(.55)" d="M0-3C-6-9-12 0 0 9 12 0 6-9 0-3z" fill="#e0405f"/>'],
-['Клубничка','Çiyələk','Strawberry',k=>'<defs>'+gl(k+'a','#c2123a','#ff5a6e','#8f0e2c')+'</defs><rect x="18.4" y="2" width="3.2" height="22" rx="1.6" fill="#3c9a4d"/><path d="M20 44C35 40 41 54 39 74c-2 26-10 52-19 64C11 126 3 100 1 74-1 54 5 40 20 44z" fill="url(#'+k+'a)" stroke="#7a0c24" stroke-width=".9"/><path d="M20 46 8 33l8 4-3-13 7 9 7-9-3 13 8-4z" fill="#3c9a4d" stroke="#256b33" stroke-width=".8"/><g fill="#ffe28a"><ellipse cx="12" cy="64" rx="1.2" ry="2"/><ellipse cx="22" cy="60" rx="1.2" ry="2"/><ellipse cx="30" cy="70" rx="1.2" ry="2"/><ellipse cx="16" cy="80" rx="1.2" ry="2"/><ellipse cx="26" cy="86" rx="1.2" ry="2"/><ellipse cx="10" cy="92" rx="1.2" ry="2"/><ellipse cx="20" cy="100" rx="1.2" ry="2"/><ellipse cx="29" cy="104" rx="1.2" ry="2"/><ellipse cx="15" cy="112" rx="1.2" ry="2"/><ellipse cx="22" cy="122" rx="1.2" ry="2"/></g>'+shine('M8 62C6 78 8 96 14 112')],
-['Стрела Амура','Amur oxu','Cupid arrow',k=>'<defs>'+gl(k+'a','#ff9fb6','#ff3d6a','#b0123c')+lv(k+'b','#ffe28a','#d79a1c')+'</defs><rect x="18.3" y="22" width="3.4" height="104" rx="1.7" fill="url(#'+k+'b)" stroke="#a87412" stroke-width=".6"/><path d="M20 0 33 26H24v5h-8v-5H7z" fill="url(#'+k+'a)" stroke="#8a0d37" stroke-width=".9"/><path d="M20 6 27 21" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/><path d="M20 112 4 124l4 10 12-8zM20 112l16 12-4 10-12-8z" fill="#fff" stroke="#e0405f" stroke-width="1.2"/><path d="M20 124 6 138l5 8 9-10zM20 124l14 14-5 8-9-10z" fill="#ffd3de" stroke="#e0405f" stroke-width="1.2"/><path transform="translate(20 80) scale(.9)" d="M0-3C-6-9-12 0 0 9 12 0 6-9 0-3z" fill="#e0405f"/>'],
-['Кристалл','Kristal','Crystal',k=>'<defs>'+gl(k+'a','#8df3ff','#d9fbff','#32b7d8')+gl(k+'b','#1fa6cf','#5fd3ee','#0d6f94')+'</defs><path d="M20 0 6 30v82l14 36z" fill="url(#'+k+'a)" stroke="#0d6f94" stroke-width=".9"/><path d="M20 0l14 30v82l-14 36z" fill="url(#'+k+'b)" stroke="#0d6f94" stroke-width=".9"/><path d="M6 30h28M6 112h28" stroke="#fff" stroke-opacity=".7" stroke-width="1" fill="none"/><path d="M20 0v148" stroke="#fff" stroke-opacity=".55" stroke-width="1" fill="none"/><path d="M26 52l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z" fill="#fff"/><circle cx="12" cy="86" r="1.5" fill="#fff"/>'],
-['Помада','Dodaq boyası','Lipstick',k=>'<defs>'+gl(k+'a','#a80f35','#ff4d6d','#7d0a27')+gl(k+'b','#f2d489','#fff0bd','#b8902a')+gl(k+'c','#1c1c24','#4a4a58','#0c0c12')+'</defs><path d="M11 74V30c0-6 3-9 8-12l8-7c3-2 5-1 5 3v60z" fill="url(#'+k+'a)" stroke="#6d0922" stroke-width=".9"/><path d="M15 28 27 15" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/><rect x="8" y="72" width="24" height="26" rx="3" fill="url(#'+k+'b)" stroke="#a87c1c" stroke-width=".9"/><rect x="5" y="96" width="30" height="50" rx="6" fill="url(#'+k+'c)" stroke="#000" stroke-width=".9"/><rect x="5" y="96" width="30" height="5" fill="url(#'+k+'b)"/><path transform="translate(20 124) scale(.8)" d="M0-3C-6-9-12 0 0 9 12 0 6-9 0-3z" fill="#ff4d6d"/><path d="M9 106v34" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>']];
+['Шампанское','Şampan','Champagne',k=>{const b='M14 9H26V44C26 56 38 66 38 82V138C38 145 33 148 28 148H12C7 148 2 145 2 138V82C2 66 14 56 14 44Z';
+ return '<defs>'+G(k+'g',[[0,'#04170b'],[.2,'#17663a'],[.42,'#5ccf93'],[.62,'#176b3c'],[1,'#03130a']])+G(k+'f',[[0,'#9a6f12'],[.4,'#ffe27a'],[1,'#a57a15']])+G(k+'p',[[0,'#d9c8a0'],[.5,'#fffaf0'],[1,'#d9c8a0']])+'</defs>'
+ +'<path d="'+b+'" fill="url(#'+k+'g)" stroke="#021008" stroke-width="1"/>'
+ +'<path d="M13 9H27L27.8 47C27.8 50 12.2 50 12.2 47Z" fill="url(#'+k+'f)" stroke="#7a560c" stroke-width=".7"/><rect x="11" y="1" width="18" height="9" rx="3" fill="url(#'+k+'f)" stroke="#7a560c" stroke-width=".7"/><path d="M13 14H27M13 40H27" stroke="#7a560c" stroke-width=".6" opacity=".6"/>'
+ +'<rect x="3" y="92" width="34" height="36" rx="2" fill="url(#'+k+'p)" stroke="#a88d4a" stroke-width=".8"/><rect x="6" y="95" width="28" height="30" fill="none" stroke="#c9a24a" stroke-width=".7"/><circle cx="20" cy="102" r="2.2" fill="#c9a24a"/><path d="M13 109H27M12 115H28M15 121H25" stroke="#8a6a1a" stroke-width="1.4" stroke-linecap="round"/>'
+ +shine('M7 82V138')+shade('M33 86V138')}],
+['Вино','Şərab','Wine',k=>{const b='M16 4H24V52C24 64 36 70 36 84V140C36 146 33 148 30 148H10C7 148 4 146 4 140V84C4 70 16 64 16 52Z';
+ return '<defs>'+G(k+'g',[[0,'#12030a'],[.2,'#55102a'],[.42,'#b3405f'],[.62,'#4e0f27'],[1,'#0d0207']])+G(k+'c',[[0,'#4a0a18'],[.45,'#d12f55'],[1,'#4a0a18']])+G(k+'p',[[0,'#e8dcc0'],[.5,'#fffaf0'],[1,'#e8dcc0']])+'</defs>'
+ +'<path d="'+b+'" fill="url(#'+k+'g)" stroke="#080105" stroke-width="1"/>'
+ +'<path d="M15.2 5H24.8L25.4 40H14.6Z" fill="url(#'+k+'c)" stroke="#3a0612" stroke-width=".7"/><rect x="14.4" y="1" width="11.2" height="6" rx="2.5" fill="url(#'+k+'c)" stroke="#3a0612" stroke-width=".7"/><path d="M14.6 36H25.4" stroke="#fff" stroke-opacity=".3" stroke-width=".8"/>'
+ +'<rect x="5" y="94" width="30" height="36" rx="2" fill="url(#'+k+'p)" stroke="#bda878" stroke-width=".8"/><rect x="5" y="94" width="30" height="6" fill="#8e1c3a"/>'
+ +dots('#6b1d4f',[[17,108,2.6],[22,108,2.6],[19.5,112.5,2.6],[14.5,112.5,2.6],[24.5,112.5,2.6],[19.5,117,2.6]])+'<path d="M20 104Q22 100 26 101" stroke="#3c7a3a" stroke-width="1.4" fill="none"/><path d="M11 124H29" stroke="#8e1c3a" stroke-width="1.4" stroke-linecap="round"/>'
+ +shine('M8 88V138')+shade('M32 90V138')}],
+['Пиво','Pivə','Beer',k=>{const b='M15 6H25V54C25 63 37 67 37 79V138C37 144 34 148 30 148H10C6 148 3 144 3 138V79C3 67 15 63 15 54Z';
+ return '<defs>'+G(k+'g',[[0,'#3d2002'],[.2,'#a8620f'],[.42,'#f0a63a'],[.62,'#a35d0c'],[1,'#2f1802']])+G(k+'l',[[0,'#7a3f04'],[.4,'#f9b94a'],[1,'#7a3f04']])+G(k+'m',[[0,'#8d9099'],[.45,'#f1f3f6'],[1,'#7e828c']])+G(k+'r',[[0,'#7d0f1c'],[.45,'#e0364a'],[1,'#7d0f1c']])+'<clipPath id="'+k+'c"><path d="'+b+'"/></clipPath></defs>'
+ +'<path d="'+b+'" fill="url(#'+k+'g)"/><g clip-path="url(#'+k+'c)"><rect x="0" y="58" width="40" height="95" fill="url(#'+k+'l)" opacity=".85"/><rect x="0" y="56" width="40" height="3.5" fill="#fff6dc" opacity=".9"/></g><path d="'+b+'" fill="none" stroke="#2a1500" stroke-width="1"/>'
+ +'<path d="M11 5L12.2 1.2H14.2L15.2 3.6L17.2 1.2H19.2L20.2 3.6L22.2 1.2H24.2L25.2 3.6L26.2 1.2H28L29 5Z" fill="url(#'+k+'m)" stroke="#5c6068" stroke-width=".7"/>'
+ +'<rect x="3.5" y="92" width="33" height="32" fill="url(#'+k+'r)"/><ellipse cx="20" cy="108" rx="10" ry="10" fill="#fff6e6"/><path d="M20 101.5l2 4.2 4.6.5-3.4 3.1 1 4.5-4.2-2.4-4.2 2.4 1-4.5-3.4-3.1 4.6-.5z" fill="#c4202f"/>'
+ +dots('#fff3c4',[[9,76,1.4],[28,100,1.1],[12,130,1.5],[30,134,1.2],[22,70,1]])+shine('M7 84V138')+shade('M33 84V140')}],
+['Кола','Kola','Cola',k=>{const b='M16 6H24V34C24 44 30 52 34 62C38 74 36 84 33 92C29 104 29 116 33 128C36 138 32 148 20 148C8 148 4 138 7 128C11 116 11 104 7 92C4 84 2 74 6 62C10 52 16 44 16 34Z';
+ return '<defs>'+G(k+'g',[[0,'#120704'],[.22,'#4b2412'],[.42,'#9b5a33'],[.64,'#3f1d0e'],[1,'#0e0503']])+G(k+'r',[[0,'#8d0d18'],[.45,'#ee2b3d'],[1,'#8d0d18']])+'<clipPath id="'+k+'c"><path d="'+b+'"/></clipPath></defs>'
+ +'<path d="'+b+'" fill="url(#'+k+'g)" stroke="#0a0302" stroke-width="1"/><rect x="15" y="1" width="10" height="8" rx="2" fill="url(#'+k+'r)" stroke="#5a0710" stroke-width=".7"/><path d="M16 4H24M16 6.4H24" stroke="#fff" stroke-opacity=".35" stroke-width=".6"/>'
+ +'<g clip-path="url(#'+k+'c)"><path d="M0 84C10 92 26 76 40 84V112C26 104 10 120 0 112Z" fill="url(#'+k+'r)"/><path d="M0 95C10 103 26 87 40 95" stroke="#fff" stroke-width="2.6" fill="none"/></g>'
+ +dots('#e9c9a8',[[22,56,1],[14,72,1.2],[28,128,1.1]])+shine('M9 66C6 80 9 94 11 100')+shade('M33 70C35 78 34 84 32 90')}],
+['Вода','Su','Water',k=>{const b='M15 5H25V44C25 54 35 60 35 74V140C35 146 32 148 28 148H12C8 148 5 146 5 140V74C5 60 15 54 15 44Z';
+ return '<defs>'+G(k+'g',[[0,'#7fb8c9'],[.25,'#dff6fc'],[.5,'#ffffff'],[.75,'#c3e6f1'],[1,'#6aa6b8']])+V(k+'w',[[0,'#8fd6f0'],[1,'#2f9ad0']])+G(k+'c',[[0,'#0d4a86'],[.45,'#3c9cf0'],[1,'#0d4a86']])+'<clipPath id="'+k+'c2"><path d="'+b+'"/></clipPath></defs>'
+ +'<path d="'+b+'" fill="url(#'+k+'g)"/><g clip-path="url(#'+k+'c2)"><rect x="0" y="46" width="40" height="106" fill="url(#'+k+'w)" opacity=".7"/><path d="M0 46Q10 43 20 46T40 46" stroke="#fff" stroke-width="1.4" fill="none" opacity=".8"/></g><path d="'+b+'" fill="none" stroke="#4a8da3" stroke-width="1"/>'
+ +'<rect x="14" y="0" width="12" height="9" rx="2" fill="url(#'+k+'c)" stroke="#073561" stroke-width=".7"/><path d="M16 2V8M18.5 2V8M21.5 2V8M24 2V8" stroke="#fff" stroke-opacity=".3" stroke-width=".6"/>'
+ +'<rect x="5" y="92" width="30" height="34" fill="#fff" opacity=".95"/><path d="M5 110Q13 104 20 110T35 110V126H5Z" fill="#2f8fe0"/><path d="M20 98c-3 5-5 7-5 10a5 5 0 0 0 10 0c0-3-2-5-5-10z" fill="#2f8fe0" opacity=".9"/>'
+ +dots('#fff',[[12,60,1.4],[26,70,1.1],[18,134,1.3],[28,140,1]])+shine('M9 78V140')+shade('M31 80V140')}],
+['Виски','Viski','Whisky',k=>{const b='M14 12H26V34C26 42 36 44 36 54V140C36 146 33 148 30 148H10C7 148 4 146 4 140V54C4 44 14 42 14 34Z';
+ return '<defs>'+G(k+'g',[[0,'#26170a'],[.2,'#8a5413'],[.45,'#e7a53a'],[.65,'#8a5413'],[1,'#1f1207']])+G(k+'k',[[0,'#3a2412'],[.5,'#8e6038'],[1,'#3a2412']])+G(k+'o',[[0,'#8e6a14'],[.45,'#ffe27a'],[1,'#8e6a14']])+'<clipPath id="'+k+'c"><path d="'+b+'"/></clipPath></defs>'
+ +'<path d="'+b+'" fill="url(#'+k+'g)" stroke="#150b03" stroke-width="1"/><g clip-path="url(#'+k+'c)"><rect x="0" y="48" width="40" height="104" fill="#f2b04a" opacity=".35"/></g>'
+ +'<rect x="13" y="1" width="14" height="12" rx="2.5" fill="url(#'+k+'k)" stroke="#1d1007" stroke-width=".8"/><rect x="12.5" y="11" width="15" height="3.5" rx="1" fill="url(#'+k+'o)" stroke="#6a4c0a" stroke-width=".5"/>'
+ +'<rect x="6" y="84" width="28" height="44" rx="2" fill="#17110b" stroke="url(#'+k+'o)" stroke-width="1.4"/><rect x="9" y="87" width="22" height="38" fill="none" stroke="#caa24a" stroke-width=".6"/><path d="M14 97L17 111L20 100L23 111L26 97" stroke="#e8c569" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M13 118H27" stroke="#caa24a" stroke-width="1.2" stroke-linecap="round"/>'
+ +shine('M8 62V138')+shade('M32 62V138')}],
+['Духи','Ətir','Perfume',k=>{const b='M5 62C5 56 9 54 14 54H26C31 54 35 56 35 62V140C35 146 32 148 28 148H12C8 148 5 146 5 140Z';
+ return '<defs>'+G(k+'g',[[0,'#c9488a'],[.3,'#ff9fcf'],[.55,'#ffd6ea'],[.8,'#e56aa8'],[1,'#a02f6a']])+G(k+'o',[[0,'#8e6a14'],[.4,'#fff0a8'],[1,'#8e6a14']])+G(k+'s',[[0,'#7d828c'],[.5,'#f4f6f9'],[1,'#7d828c']])+'<radialGradient id="'+k+'b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff8c8"/><stop offset=".5" stop-color="#e6b73c"/><stop offset="1" stop-color="#8e6a14"/></radialGradient></defs>'
+ +'<rect x="14.5" y="40" width="11" height="15" fill="url(#'+k+'s)" stroke="#5c6068" stroke-width=".7"/><rect x="17.5" y="30" width="5" height="11" fill="url(#'+k+'s)" stroke="#5c6068" stroke-width=".7"/><circle cx="20" cy="16" r="14" fill="url(#'+k+'b)" stroke="#6a4c0a" stroke-width=".8"/><path d="M12 11Q14 5 20 4" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" fill="none"/>'
+ +'<path d="'+b+'" fill="url(#'+k+'g)" stroke="#7a1d50" stroke-width="1"/><path d="M9 62C9 59 11 58 14 58H26C29 58 31 59 31 62V138C31 142 29 144 26 144H14C11 144 9 142 9 138Z" fill="#fff" opacity=".18"/>'
+ +'<rect x="9" y="90" width="22" height="30" rx="2" fill="url(#'+k+'o)" stroke="#6a4c0a" stroke-width=".7"/><path transform="translate(20 103) scale(.9)" d="M0-3C-6-9-12 0 0 9 12 0 6-9 0-3z" fill="#c4284f"/><path d="M13 114H27" stroke="#6a4c0a" stroke-width="1.2" stroke-linecap="round"/>'
+ +shine('M9 66V136')+shade('M31 68V136')}],
+['Лимонад','Limonad','Lemonade',k=>{const b='M14 14H26V50C26 62 37 66 37 80V138C37 144 34 148 30 148H10C6 148 3 144 3 138V80C3 66 14 62 14 50Z';
+ return '<defs>'+G(k+'g',[[0,'#8fb7a8'],[.25,'#e6f6ee'],[.5,'#ffffff'],[.75,'#cfe9de'],[1,'#7fa898']])+V(k+'w',[[0,'#fff39a'],[1,'#f0c020']])+G(k+'c',[[0,'#aab0b8'],[.5,'#ffffff'],[1,'#aab0b8']])+'<clipPath id="'+k+'c2"><path d="'+b+'"/></clipPath></defs>'
+ +'<path d="'+b+'" fill="url(#'+k+'g)"/><g clip-path="url(#'+k+'c2)"><rect x="0" y="54" width="40" height="100" fill="url(#'+k+'w)" opacity=".8"/></g><path d="'+b+'" fill="none" stroke="#5d8a79" stroke-width="1"/>'
+ +'<path d="M12 6H10V48M28 6H30V48" stroke="#8a9098" stroke-width="1.4" fill="none" stroke-linecap="round"/><rect x="11.5" y="0" width="17" height="14" rx="6" fill="url(#'+k+'c)" stroke="#8a9098" stroke-width=".8"/><rect x="11.5" y="6" width="17" height="3" fill="#e0364a"/><path d="M14 13H26" stroke="#8a9098" stroke-width="1"/>'
+ +'<rect x="5" y="92" width="30" height="34" rx="2" fill="#fffdf2" opacity=".96"/><circle cx="20" cy="108" r="9" fill="#ffd93a" stroke="#e0a800" stroke-width="1"/><path d="M20 99V117M11 108H29M13.6 101.6L26.4 114.4M26.4 101.6L13.6 114.4" stroke="#fff6b0" stroke-width=".9"/><path d="M11 122H29" stroke="#e0a800" stroke-width="1.2" stroke-linecap="round"/>'
+ +dots('#fff',[[12,66,1.3],[28,72,1],[15,134,1.4],[27,140,1.1]])+shine('M8 84V138')+shade('M32 84V138')}]];
 const svg=(i,k)=>'<svg viewBox="-2 -2 44 154" xmlns="http://www.w3.org/2000/svg">'+BT[i][3](k+i)+'</svg>';
 
 const get=(k,n)=>{try{const v=+localStorage.getItem(k);return v>=0&&v<n?v|0:0}catch(e){return 0}};
